@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Starlight Spin</title>
+<meta name="claude:search" content="Starlight Spin is a family word game for one to three players, with friendly robots filling any empty seats. Players spin a big glossy prize wheel, call letters, buy vowels and solve hidden phrases on a light-up board, then the leader plays a grand finale against the clock. It looks like a theatre stage at night, with brass, velvet curtains, a co-host called Stella and real photographs for prizes. A wheel and word puzzle party game, like a TV game show or hangman.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#150b30">
+<link rel="stylesheet" href="src/fonts.css">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app" data-scene="load">
+  <div id="sky" aria-hidden="true"><img id="skyA" alt=""><img id="skyB" alt=""></div>
+  <div id="beams" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <div id="set">
+    <div id="cam"><div id="board" role="img" aria-label="Puzzle board"></div></div>
+    <div id="host" aria-hidden="true"></div>
+  </div>
+
+  <section id="load" aria-label="Loading"><p>Setting the stage</p><div class="meter"><i id="meter"></i></div></section>
+
+  <section id="title" aria-label="Title">
+    <div class="share"><claude-comment></claude-comment><claude-share></claude-share></div>
+    <h1><img id="logo" alt="Starlight Spin"></h1>
+    <p class="tag">Spin the wheel, call the letters, solve the puzzle.</p>
+    <div class="row">
+      <button class="btn ruby big" id="playBtn">Play</button>
+      <button class="btn emerald" id="contBtn" hidden>Continue last game</button>
+      <button class="btn violet" id="howBtn">How to play</button>
+    </div>
+    <p class="best" id="bestLine" hidden></p>
+  </section>
+
+  <section id="setup" aria-label="Choose players">
+    <div class="panel">
+      <div class="scroll">
+        <h2>Who's playing?</h2>
+        <div class="seg" id="countSeg" role="radiogroup" aria-label="Number of players"></div>
+        <div id="seats"></div>
+        <h3>How tricky?</h3>
+        <div class="seg" id="levelSeg" role="radiogroup" aria-label="Difficulty"></div>
+        <h3>How long?</h3>
+        <div class="seg" id="roundSeg" role="radiogroup" aria-label="Length"></div>
+        <button class="link" id="ownBtn">Add your own family puzzles</button>
+      </div>
+      <div class="foot"><button class="btn violet" id="backBtn">Back</button><button class="btn ruby big" id="startBtn">Start the show</button></div>
+    </div>
+  </section>
+
+  <div id="hud">
+    <header id="bar">
+      <span id="roundTag"></span>
+      <span class="grow"></span>
+      <button class="ico" id="muteBtn" aria-label="Sound on or off"></button>
+      <button class="ico" id="menuBtn" aria-label="Menu"></button>
+    </header>
+    <div id="plate"><span id="cat"></span><span id="clock" hidden><b></b></span></div>
+    <div id="say"><img id="sayPic" alt=""><p><b id="sayWho">Stella</b><span id="sayText"></span></p></div>
+    <div id="pods"></div>
+    <div id="tray" role="group" aria-label="Letters"></div>
+    <div id="acts"></div>
+  </div>
+
+  <section id="wheel" aria-label="The wheel"></section>
+  <div id="wheelHud"><div id="wheelWho"><img alt=""><span></span></div><div id="wheelSay" aria-hidden="true"><b></b><span></span></div></div>
+
+  <section id="card" aria-label="Announcement"></section>
+  <div id="banner" aria-hidden="true"><img alt=""><span></span></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="dlg"></div>
+  <div id="live" class="sr" aria-live="polite"></div>
+</div>
+<script src="src/puzzles.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/assets.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/fx.js"></script>
+<script src="src/board.js"></script>
+<script src="src/wheel.js"></script>
+<script src="src/ui.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
